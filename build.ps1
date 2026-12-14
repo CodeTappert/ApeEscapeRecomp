@@ -87,29 +87,36 @@ New-Item -ItemType Directory -Force $tmp, $env:CCACHE_TEMPDIR | Out-Null
 $env:TMP = $tmp
 $env:TEMP = $tmp
 
+$Disc = (Resolve-Path $Disc).Path
+if (-not [IO.Path]::IsPathRooted($BuildDir)) { $BuildDir = Join-Path $root $BuildDir }
 if ($Clean -and (Test-Path $BuildDir)) { Remove-Item $BuildDir -Recurse -Force }
 
 $python = Join-Path $env:PSXRECOMP_TOOLCHAIN_DIR 'python/python.exe'
 if (-not (Test-Path $python)) { $python = 'python' }
-$cli = 'psxrecomp/psxrecomp_cli.py'
-$game = 'psxrecomp/recompiler/build/psxrecomp-game.exe'
+$cli = Join-Path $root 'psxrecomp/psxrecomp_cli.py'
+$game = Join-Path $root 'psxrecomp/recompiler/build/psxrecomp-game.exe'
+$aot = Join-Path $root 'psxrecomp/tools/aot_overlay_pipeline.py'
+
+# The framework CLI resolves --config against the working directory; run it
+# from the region folder and pass absolute engine/build paths.
+Set-Location $regionRoot
 
 Write-Host "== generate (emitters, BIOS, game C) =="
-& $python $cli generate --project-root $regionRoot --config game.toml --disc $Disc --no-aot-static
+& $python $cli generate --project-root . --config game.toml --disc $Disc --no-aot-static
 if ($LASTEXITCODE -ne 0) { throw "generate failed" }
 
 if (-not $SkipAot) {
     Write-Host "== static overlay shard =="
-    & $python psxrecomp/tools/aot_overlay_pipeline.py static `
+    & $python $aot static `
         --profile (Join-Path $regionRoot 'aot\overlays.json') `
         --game-toml (Join-Path $regionRoot 'game.toml') `
-        --recompiler $game --disc $Disc --out-dir "$BuildDir/aot" `
-        --work-dir "$BuildDir/aot-work" `
+        --recompiler $game --disc $Disc --out-dir (Join-Path $BuildDir 'aot') `
+        --work-dir (Join-Path $BuildDir 'aot-work') `
         --gcc (Join-Path $env:PSXRECOMP_TOOLCHAIN_DIR 'bin/clang.exe') `
         --cmake (Join-Path $env:PSXRECOMP_TOOLCHAIN_DIR 'bin/cmake.exe') `
         --workers 2
     if ($LASTEXITCODE -ne 0) { throw "static overlay build failed" }
-    Copy-Item "$BuildDir/aot/overlays_static*.c" (Join-Path $regionRoot 'build/generated/game/') -Force
+    Copy-Item (Join-Path $BuildDir 'aot\overlays_static*.c') (Join-Path $regionRoot 'build\generated\game\') -Force
 }
 
 Write-Host "== rebuild runtime =="
@@ -122,7 +129,7 @@ $extra = @(
 if ($DebugTools) {
     $extra += "--cmake-extra=-DPSX_DEBUG_TOOLS=ON"
 }
-& $python $cli rebuild --project-root $regionRoot --config game.toml --build-dir $BuildDir --no-pgo --no-toolchain-download @extra
+& $python $cli rebuild --project-root . --config game.toml --build-dir $BuildDir --no-pgo --no-toolchain-download @extra
 if ($LASTEXITCODE -ne 0) { throw "runtime build failed" }
 
 Write-Host "== stage runtime DLLs =="
