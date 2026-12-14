@@ -1,0 +1,14 @@
+[title]
+name = "Ape Escape (Europe)"
+executable = "ApeEscapeRecompEU"
+widescreen_mod = "eu.enhancement.widescreen"
+
+[build]
+static_overlays = true
+hook_sources = ["src/mods/de_widescreen_plugin.c", "src/mods/de_presentation_capture.cpp", "src/mods/de_quick_gadget_select_plugin.c", "src/mods/de_skip_fmv_plugin.c", "src/mods/de_prop_visibility_plugin.c"]
+bios_stems = ["OpenBIOS"]
+# Enables PGXP precision/source tracking in the generated runtime (USA title
+# sets this too; without it the presentation sources never populate).
+pgxp = true
+# USA title.toml native_idle_wait_sites 0x8002E6C0/0x8002E708 -> German +0x20.
+native_idle_wait_sites = ["0x8002E780", "0x8002E7C8"]

@@ -1,0 +1,276 @@
+{
+  "source": "ape_presentation_capture.cpp site table",
+  "sites": [
+    {
+      "us": "0x8002FF50",
+      "de": "0x8002FF70",
+      "delta": 32,
+      "expected": "0x8C880000"
+    },
+    {
+      "us": "0x800300A4",
+      "de": "0x800300C4",
+      "delta": 32,
+      "expected": "0x00C01021"
+    },
+    {
+      "us": "0x80015AC4",
+      "de": "0x80015AE4",
+      "delta": 32,
+      "expected": "0x94A20008"
+    },
+    {
+      "us": "0x80015B34",
+      "de": "0x80015B54",
+      "delta": 32,
+      "expected": "0x94A20008"
+    },
+    {
+      "us": "0x80015BA8",
+      "de": "0x80015BC8",
+      "delta": 32,
+      "expected": "0x94A20008"
+    },
+    {
+      "us": "0x80015C3C",
+      "de": "0x80015C5C",
+      "delta": 32,
+      "expected": "0x8CA70000"
+    },
+    {
+      "us": "0x80015D14",
+      "de": "0x80015D34",
+      "delta": 32,
+      "expected": "0x94A20006"
+    },
+    {
+      "us": "0x80028CD0",
+      "de": "0x80028CF0",
+      "delta": 32,
+      "expected": "0x00808021"
+    },
+    {
+      "us": "0x80016A74",
+      "de": "0x80016A94",
+      "delta": 32,
+      "expected": "0x8C900014"
+    },
+    {
+      "us": "0x80016B44",
+      "de": "0x80016B64",
+      "delta": 32,
+      "expected": "0xE88C0000"
+    },
+    {
+      "us": "0x80016B8C",
+      "de": "0x80016BAC",
+      "delta": 32,
+      "expected": "0x03E00008"
+    },
+    {
+      "us": "0x800161C4",
+      "de": "0x800161E4",
+      "delta": 32,
+      "expected": "0x8C83000C"
+    },
+    {
+      "us": "0x80016260",
+      "de": "0x80016280",
+      "delta": 32,
+      "expected": "0xE8CC0000"
+    },
+    {
+      "us": "0x8001628C",
+      "de": "0x800162AC",
+      "delta": 32,
+      "expected": "0x03E00008"
+    },
+    {
+      "us": "0x800160F0",
+      "de": "0x80016110",
+      "delta": 32,
+      "expected": "0x8C820000"
+    },
+    {
+      "us": "0x8001618C",
+      "de": "0x800161AC",
+      "delta": 32,
+      "expected": "0xE8CC0000"
+    },
+    {
+      "us": "0x800161B8",
+      "de": "0x800161D8",
+      "delta": 32,
+      "expected": "0x03E00008"
+    },
+    {
+      "us": "0x8001629C",
+      "de": "0x800162BC",
+      "delta": 32,
+      "expected": "0x8C820000"
+    },
+    {
+      "us": "0x80016394",
+      "de": "0x800163B4",
+      "delta": 32,
+      "expected": "0x24E40018"
+    },
+    {
+      "us": "0x80016514",
+      "de": "0x80016534",
+      "delta": 32,
+      "expected": "0x94E20018"
+    },
+    {
+      "us": "0x80016690",
+      "de": "0x800166B0",
+      "delta": 32,
+      "expected": "0x24E40018"
+    },
+    {
+      "us": "0x8001680C",
+      "de": "0x8001682C",
+      "delta": 32,
+      "expected": "0x24830018"
+    },
+    {
+      "us": "0x800168C0",
+      "de": "0x800168E0",
+      "delta": 32,
+      "expected": "0x03E00008"
+    },
+    {
+      "us": "0x80043E68",
+      "de": "0x80043E88",
+      "delta": 32,
+      "expected": "0x26040001"
+    },
+    {
+      "us": "0x80043F18",
+      "de": "0x80043F38",
+      "delta": 32,
+      "expected": "0x26040001"
+    },
+    {
+      "us": "0x80043FC8",
+      "de": "0x80043FE8",
+      "delta": 32,
+      "expected": "0x26240250"
+    },
+    {
+      "us": "0x800440C4",
+      "de": "0x800440E4",
+      "delta": 32,
+      "expected": "0x26220268"
+    },
+    {
+      "us": "0x8004412C",
+      "de": "0x8004414C",
+      "delta": 32,
+      "expected": "0x26220280"
+    },
+    {
+      "us": "0x80044820",
+      "de": "0x80044840",
+      "delta": 32,
+      "expected": "0x26040001"
+    },
+    {
+      "us": "0x800448DC",
+      "de": "0x800448FC",
+      "delta": 32,
+      "expected": "0x26040001"
+    },
+    {
+      "us": "0x80044998",
+      "de": "0x800449B8",
+      "delta": 32,
+      "expected": "0x26240250"
+    },
+    {
+      "us": "0x8001DF70",
+      "de": "0x8001DF90",
+      "delta": 32,
+      "expected": "0x48994800"
+    },
+    {
+      "us": "0x8001E0D0",
+      "de": "0x8001E0F0",
+      "delta": 32,
+      "expected": "0x48994800"
+    },
+    {
+      "us": "0x8001DB74",
+      "de": "0x8001DB94",
+      "delta": 32,
+      "expected": "0x27BDFFC0"
+    },
+    {
+      "us": "0x8001EC04",
+      "de": "0x8001EC24",
+      "delta": 32,
+      "expected": "0x86220000"
+    },
+    {
+      "us": "0x8001ED20",
+      "de": "0x8001ED40",
+      "delta": 32,
+      "expected": "0x86220008"
+    },
+    {
+      "us": "0x8001E828",
+      "de": "0x8001E848",
+      "delta": 32,
+      "expected": "0x27BDFFC0"
+    },
+    {
+      "us": "0x8006FBD8",
+      "de": "0x8006FC38",
+      "delta": 96,
+      "expected": "0xEA4E0000"
+    },
+    {
+      "us": "0x8006FBFC",
+      "de": "0x8006FC5C",
+      "delta": 96,
+      "expected": "0xEA4E0000"
+    },
+    {
+      "us": "0x8006FDAC",
+      "de": "0x8006FE0C",
+      "delta": 96,
+      "expected": "0x24A50028"
+    },
+    {
+      "us": "0x80069B6C",
+      "de": "0x80069BCC",
+      "delta": 96,
+      "expected": "0x8E220004"
+    },
+    {
+      "us": "0x8006DFC4",
+      "de": "0x8006E024",
+      "delta": 96,
+      "expected": "0x26520028"
+    },
+    {
+      "us": "0x8004B454",
+      "de": "0x8004B474",
+      "delta": 32,
+      "expected": "0x012B1824"
+    },
+    {
+      "us": "0x8001FB10",
+      "de": "0x8001FB30",
+      "delta": 32,
+      "expected": "0x24A50028"
+    },
+    {
+      "us": "0x8006F960",
+      "de": "0x8006F9C0",
+      "delta": 96,
+      "expected": "0x24E70028"
+    }
+  ],
+  "unresolved": []
+}

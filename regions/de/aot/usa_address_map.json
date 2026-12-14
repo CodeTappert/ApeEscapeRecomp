@@ -1,0 +1,337 @@
+{
+  "us_executable": "..\\_analysis\\usa\\SCUS_944_23",
+  "note": "derived by binary diff; addresses only, no code bytes",
+  "code_sites": [
+    {
+      "us": "0x8001E20C",
+      "de": "0x8001E22C",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001E408",
+      "de": "0x8001E428",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001E5FC",
+      "de": "0x8001E61C",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001E7F4",
+      "de": "0x8001E814",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001EE38",
+      "de": "0x8001EE58",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001EFF0",
+      "de": "0x8001F010",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001F1A8",
+      "de": "0x8001F1C8",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001F368",
+      "de": "0x8001F388",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001F434",
+      "de": "0x8001F454",
+      "delta": 32,
+      "match": "13/14"
+    },
+    {
+      "us": "0x8001F4A8",
+      "de": "0x8001F4C8",
+      "delta": 32,
+      "match": "14/14"
+    },
+    {
+      "us": "0x8001F4B8",
+      "de": "0x8001F4D8",
+      "delta": 32,
+      "match": "14/14"
+    },
+    {
+      "us": "0x80043A8C",
+      "de": "0x80043AAC",
+      "delta": 32,
+      "match": "12/14"
+    },
+    {
+      "us": "0x8004448C",
+      "de": "0x800444AC",
+      "delta": 32,
+      "match": "11/14"
+    },
+    {
+      "us": "0x80044730",
+      "de": "0x80044750",
+      "delta": 32,
+      "match": "11/14"
+    },
+    {
+      "us": "0x80044E60",
+      "de": "0x80044E80",
+      "delta": 32,
+      "match": "11/14"
+    },
+    {
+      "us": "0x80044EF4",
+      "de": "0x80044F14",
+      "delta": 32,
+      "match": "14/14"
+    },
+    {
+      "us": "0x80045BCC",
+      "de": "0x80045BEC",
+      "delta": 32,
+      "match": "12/14"
+    },
+    {
+      "us": "0x80046888",
+      "de": "0x800468A8",
+      "delta": 32,
+      "match": "9/14"
+    },
+    {
+      "us": "0x80063984",
+      "de": null,
+      "reason": "no window match"
+    },
+    {
+      "us": "0x80071C28",
+      "de": "0x80071C88",
+      "delta": 96,
+      "match": "9/14"
+    },
+    {
+      "us": "0x800AF0A0",
+      "de": "0x800AF170",
+      "delta": 208,
+      "match": "13/14"
+    }
+  ],
+  "bss_variables": [
+    {
+      "us": "0x800BBC50",
+      "de": "0x800BBC70",
+      "match": "10/12"
+    },
+    {
+      "us": "0x800BBC54",
+      "de": "0x800BBC74",
+      "match": "10/12"
+    },
+    {
+      "us": "0x800BBCC4",
+      "de": "0x800BBC74",
+      "match": "10/12"
+    },
+    {
+      "us": "0x800BBD34",
+      "de": "0x800BBD54",
+      "match": "8/12"
+    },
+    {
+      "us": "0x800E78C0",
+      "de": "0x800E78E0",
+      "match": "10/12"
+    },
+    {
+      "us": "0x800E7D00",
+      "de": "0x800E7D20",
+      "match": "8/12"
+    },
+    {
+      "us": "0x800EBFB4",
+      "de": null,
+      "reason": "no construction/matched reference"
+    },
+    {
+      "us": "0x800EC350",
+      "de": "0x800EC370",
+      "match": "10/12"
+    },
+    {
+      "us": "0x800F447C",
+      "de": "0x800F4498",
+      "reason": "phase byte, measured via debug server",
+      "match": "live-sampled"
+    }
+  ],
+  "summary": {
+    "code": "20/21",
+    "bss": "8/9 (phase override)"
+  },
+  "other": [
+    {
+      "us": "0x8001F8B0",
+      "de": "0x8001F8D0",
+      "match": "13/14"
+    },
+    {
+      "us": "0x80031330",
+      "de": "0x80031350",
+      "match": "14/14"
+    },
+    {
+      "us": "0x80069920",
+      "de": "0x80069980",
+      "match": "13/14"
+    },
+    {
+      "us": "0x8006DE10",
+      "de": "0x8006DE70",
+      "match": "14/14"
+    },
+    {
+      "us": "0x8006F3D0",
+      "de": "0x8006F430",
+      "match": "14/14"
+    },
+    {
+      "us": "0x8006F8AC",
+      "de": "0x8006F90C",
+      "match": "14/14"
+    },
+    {
+      "us": "0x8006FA10",
+      "de": "0x8006FA70",
+      "match": "14/14"
+    },
+    {
+      "us": "0x800EC1E0",
+      "de": "0x800EC200",
+      "match": "10/12 (ref)"
+    },
+    {
+      "us": "0x80015AC4",
+      "de": "0x80015AE4",
+      "match": "14/14"
+    },
+    {
+      "us": "0x80015B34",
+      "de": "0x80015B54",
+      "match": "14/14"
+    },
+    {
+      "us": "0x80015BA8",
+      "de": "0x80015BC8",
+      "match": "14/14"
+    },
+    {
+      "us": "0x80015C3C",
+      "de": "0x80015C5C",
+      "match": "14/14"
+    },
+    {
+      "us": "0x80015D14",
+      "de": "0x80015D34",
+      "match": "14/14"
+    },
+    {
+      "us": "0x80016B8C",
+      "de": "0x80016BAC",
+      "match": "14/14"
+    },
+    {
+      "us": "0x8001F954",
+      "de": "0x8001F974",
+      "match": "21/24 best-run"
+    },
+    {
+      "us": "0x80063984",
+      "de": "0x800639E4",
+      "match": "18/24 best-run"
+    },
+    {
+      "us": "0x800B8AB0",
+      "de": "0x800B8AD0",
+      "match": "assumed +0x20"
+    },
+    {
+      "us": "0x800B8AB4",
+      "de": "0x800B8AD4",
+      "match": "assumed +0x20"
+    },
+    {
+      "us": "0x800EBFB4",
+      "de": "0x800EBFD4",
+      "match": "assumed +0x20"
+    },
+    {
+      "us": "0x800F4650",
+      "de": "0x800F4670",
+      "match": "assumed +0x20"
+    },
+    {
+      "us": "0x800F4D30",
+      "de": "0x800F4D50",
+      "match": "assumed +0x20"
+    }
+  ],
+  "other_unresolved": [
+    "0x8001F954",
+    "0x80063984",
+    "0x800B8AB0",
+    "0x800B8AB4",
+    "0x800EBFB4",
+    "0x800F4650",
+    "0x800F4D30"
+  ],
+  "gadget_variables": [
+    {
+      "us": "0x800F51A8",
+      "de": "0x800F51C8",
+      "label": "gadget slots",
+      "match": "reference-count symmetry"
+    },
+    {
+      "us": "0x800F51C4",
+      "de": "0x800F51E4",
+      "label": "unlocked gadget mask",
+      "match": "reference-count symmetry"
+    },
+    {
+      "us": "0x800B2254",
+      "de": "0x800B2324",
+      "label": "gadget icon table",
+      "match": "reference-count symmetry"
+    },
+    {
+      "us": "0x800EC328",
+      "de": "0x800EC348",
+      "label": "player idle counter",
+      "match": "reference-count symmetry"
+    },
+    {
+      "us": "0x800EC2D2",
+      "de": "0x800EC2F2",
+      "label": "held gadget",
+      "match": "reference-count symmetry"
+    },
+    {
+      "us": "0x800B87A0",
+      "de": "0x800B87C0",
+      "label": "pad shadow",
+      "match": "reference-count symmetry"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Build artifacts and the player's own disc data. Nothing here is redistributed.
+
+build/
+dist/
+_cache/
+disc/
+saves/
+*.mcr
+*.mcd
+
+# Engine checkouts are git submodules (see .gitmodules).
+
+# Framework/tool outputs and local diagnostics.
+probe.json
+capture.log
+capture-debug.log
+overlay_captures.json*
+generated/
+*.log
+*.sbi
+
+# Never commit game media or binaries.
+*.bin
+*.cue
+*.iso
+*.chd
+*.exe
+*.dll
+*.psxmod
+
+# Editor/OS noise.
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini

@@ -1,0 +1,227 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Ape Escape (Spain)"
+id = "SCES-02031"
+players = 1
+exe = "disc/SCES_020.31"
+disc = "disc/Ape Escape - La Invasion de los Monos (Spain).cue"
+load_address = "0x80010000"
+entry_pc = "0x800A3750"
+text_size = "0x000A5000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Ape Escape - La Invasion de los Monos (Spain).bin"
+cue_name = "Ape Escape - La Invasion de los Monos (Spain).cue"
+boot_exe = "SCES_020.31"
+known_sizes = [427320768]
+known_md5 = [
+  "fbd7811190099e8293f3e28dcbc77677",
+]
+known_sha1 = [
+  "6ff927733cc2be84cfb63bed1dacf7d9300af581",
+]
+known_crc32 = [
+  "82e382e6",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+# Hooks the presentation/gadget plugins need emitted: the USA list mapped to
+# German addresses (46/46, 44 by diff map + 2 by 14/14 window match). Without
+# this list the recompiler emits no hooks and interpolation never runs.
+geometry_control_frames = { "0x80044F14" = "ape_geometry_control_frame_allowed" }
+geometry_scratch_frames = ["0x80044F14"]
+mod_instruction_sites = [
+    "0x80071BE0",
+    "0x8002FF70",
+    "0x800300C4",
+    "0x80015AE4",
+    "0x80015B54",
+    "0x80015BC8",
+    "0x80015C5C",
+    "0x80015D34",
+    "0x80028CF0",
+    "0x80016A94",
+    "0x80016B64",
+    "0x80016BAC",
+    "0x800161E4",
+    "0x80016280",
+    "0x800162AC",
+    "0x80016110",
+    "0x800161AC",
+    "0x800161D8",
+    "0x800162BC",
+    "0x800163B4",
+    "0x80016534",
+    "0x800166B0",
+    "0x8001682C",
+    "0x800168E0",
+    "0x80043E88",
+    "0x80043F38",
+    "0x80043FE8",
+    "0x800440E4",
+    "0x8004414C",
+    "0x80044840",
+    "0x800448FC",
+    "0x800449B8",
+    "0x8001DF90",
+    "0x8001E0F0",
+    "0x8001DB94",
+    "0x8001EC24",
+    "0x8001ED40",
+    "0x8001E848",
+    "0x8006FC38",
+    "0x8006FC5C",
+    "0x8006FE0C",
+    "0x80069BCC",
+    "0x8006E024",
+    "0x8004B474",
+    "0x8001FB30",
+    "0x8006F9C0",
+]
+
+[runtime]
+window_title = "Ape Escape (Spain) Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+debug_port = 4370
+
+[video]
+renderer = "opengl"
+# The Vulkan backend is compiled in when the Vulkan SDK is present at build
+# time; it is what lets presentation run above the game's 50 Hz rate.
+offer_vulkan = true
+aspect_ratio = "4:3"
+internal_resolution = "2x"
+antialiasing = false
+fmv_filter = "nearest"
+# PGXP baseline from the USA port: sub-pixel vertex precision and
+# perspective-correct texturing. Both are visual-only; the GTE's guest-visible
+# coordinates stay integer and game logic is unaffected. Needs a 2x+ internal
+# scale to be visible.
+geometry_correction = true
+perspective_texturing = true
+pgxp_cpu_mode = true
+pgxp_tolerance = 1.0
+
+[controller]
+default_mode = "analog"
+# Ape Escape applies its own radial 21/127 deadzone internally. A host
+# deadzone of 10% plus anti-deadzone at the game's own threshold keeps stick
+# speed linear from the edge of the host deadzone and stops the right-stick
+# gadget direction from notching at the cardinal points.
+deadzone = 3277
+anti_deadzone = 5376
+
+[widescreen]
+# The USA port ships widescreen as a mod package pinned to SCUS-94423 addresses.
+# This build enables the framework's generic widescreen path with German sites.
+# 4:3 presentation is byte-identical when the feature is off.
+offer = true
+offer_ultrawide = true
+adaptive_view = true
+gte_game_mode = true
+native_wide = false
+auto_ui_squash = true
+
+[widescreen.dome]
+# The title sky is a finite 16x16 curved mesh. This is the exact JAL that projects
+# its grid vertices in the German title overlay (return address 0x8013660C).
+# USA 0x8013660C -> German 0x80136604; both call the projection routine with
+# the same neighbouring instructions (US 0x8002E7C0 / German 0x8002E7E0).
+call_sites = ["0x80136604"]
+
+[widescreen.cull]
+# Ape Escape's render funnel tests screen X against 385 (0x181) and Y against
+# 241 (0xF1). Auto-detection widens every function carrying both signatures;
+# the explicit site is the one matching the USA config's slti_sites entry
+# (USA 0x8004AB64 -> German 0x8004AB84).
+auto_screen_x = true
+screen_w_imms = ["0x181"]
+screen_h_imms = ["0xF1"]
+slti_sites = ["0x8004AB84"]
+# Object-level screen bounds used after the shared vertex funnel. Mapped from
+# the USA config by instruction-window match (12-13/14 words): +0x20 for the
+# first pair, +0x60 for the effect routines, +0xb0 for 0x80084430.
+bias_sites = [
+               "0x80059D48", "0x80069A54", "0x8006AE64", "0x8006D8DC",
+               "0x8006DEA0", "0x8006F1AC", "0x8006F598", "0x80084500"
+               ]
+range_sites = [
+               "0x80059D50", "0x80069A5C", "0x8006AE6C", "0x8006D8E4",
+               "0x8006DEA4", "0x8006F1B0", "0x8006F5A0", "0x80084504"
+               ]
+
+# Cull participation sites ported from the USA config; every instruction word
+# matches at +0x20 in SCES-02029 (verified against the image).
+[[widescreen.cull.keep]]
+address = "0x80043D90"
+expected = "0x0062102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x80043DB4"
+expected = "0x28821001"
+result = 1
+[[widescreen.cull.keep]]
+address = "0x80017248"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x80017258"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x80017434"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x80017444"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x800175A0"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x800175B0"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x800177B8"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x800177C8"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x800179D4"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x800179E4"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x80017C10"
+expected = "0x0082102A"
+result = 0
+[[widescreen.cull.keep]]
+address = "0x80017C20"
+expected = "0x0082102A"
+result = 0
+
+[timing]
+# Crowded scenes miss the 30 FPS deadline with faithful instruction charging.
+# The USA config gates this on a phase byte (0x800F447C == 3). The German
+# dispatcher is 0x800F4498: 0x1A title/attract, 0x03 menus, 0x08/0x0A
+# transitions, 0x0B in level. Only the in-level value is scaled.
+guest_cycle_scale = 2
+guest_cycle_scale_gate = { addr = 0x800F4548, size = 1, value = 0x0B }

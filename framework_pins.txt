@@ -1,0 +1,3 @@
+# psxrecomp needs patches/psxrecomp-local.patch on top of this pin (build.ps1 applies it).
+psxrecomp e49a2b82f3686e29c408fb6fa73b2b43e5a082b4
+recomp-ui cd56e05b7fc41c590b3fc583800bcbc881ae7f74

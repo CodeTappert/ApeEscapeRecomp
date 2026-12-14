@@ -1,0 +1,55 @@
+format_version = 5
+id = "eu.enhancement.widescreen"
+version = "1.0.0"
+name = "Widescreen"
+author = "ported from mstan/ApeEscapeRecomp"
+description = "Renders Ape Escape (Germany) with a wider field of view using the title's projection and culling hooks."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCES-01564"
+disc_sha256 = "53163e5a00ee0947c56e5b22d7c4e0bf564b459b791ce27603c61bf6e6a3df16"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen"
+description = "Enable Ape Escape's widescreen rendering and choose a fixed or resize-driven aspect."
+group = "Display"
+default_enabled = false
+
+[[option]]
+feature = "widescreen"
+id = "aspect"
+label = "Aspect ratio"
+description = "Adaptive follows the live window size from 4:3 through 21:9."
+group = "Display"
+type = "choice"
+default = "adaptive"
+
+[[option.choice]]
+value = "16:9"
+label = "16:9"
+
+[[option.choice]]
+value = "21:9"
+label = "21:9"
+
+[[option.choice]]
+value = "adaptive"
+label = "Fit to screen"
+
+[[plugin]]
+feature = "widescreen"
+id = "eu.widescreen.16-9"
+when = { aspect = "16:9" }
+
+[[plugin]]
+feature = "widescreen"
+id = "eu.widescreen.21-9"
+when = { aspect = "21:9" }
+
+[[plugin]]
+feature = "widescreen"
+id = "eu.widescreen.adaptive"
+when = { aspect = "adaptive" }

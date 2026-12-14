@@ -1,0 +1,14 @@
+[title]
+name = "Ape Escape (USA)"
+executable = "ApeEscapeRecompUS"
+widescreen_mod = "ape.enhancement.widescreen"
+diagnostics_id = "ape.diagnostics"
+cover = "recomp/launcher/boxart.tga"
+
+[build]
+static_overlays = true
+hook_sources = ["src/mods/ape_widescreen_plugin.c", "src/mods/ape_presentation_capture.cpp", "src/mods/ape_quick_gadget_select_plugin.c", "src/mods/ape_skip_fmv_plugin.c", "src/mods/ape_prop_visibility_plugin.c"]
+bios_stems = ["OpenBIOS"]
+pgxp = true
+# Native idle-wait sites from the USA title.
+native_idle_wait_sites = ["0x8002E6C0", "0x8002E708"]

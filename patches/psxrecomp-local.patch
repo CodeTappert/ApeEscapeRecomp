@@ -1,0 +1,359 @@
+diff --git a/runtime/src/gpu_gl_renderer.c b/runtime/src/gpu_gl_renderer.c
+index 19822020..9fc62c22 100644
+--- a/runtime/src/gpu_gl_renderer.c
++++ b/runtime/src/gpu_gl_renderer.c
+@@ -10305,10 +10305,24 @@ static float present_alloc_extent(int units, int scale) {
+     return (float)units * (float)as / (float)scale;
+ }
+ 
++/* Non-text host overlays (volume bar, rewind strip, host menu) still veto the
++ * display-rate extras. The OSD text no longer does: the tick draws it on the
++ * extra sample (presentation_display_tick), so the F overlay reports the real
++ * present rate instead of suppressing it. */
++static int ov_notext_needs_present(void) {
++    const uint32_t *px = NULL; int w = 0, h = 0;
++    if (host_osd_volume_image(&px, &w, &h) && px) return 1;
++    px = NULL; if (psx_rewind_overlay_image(&px, &w, &h) && px) return 1;
++    px = NULL; if (psx_host_menu_overlay_image(&px, &w, &h) && px) return 1;
++    return 0;
++}
++
+ static int presentation_display_unobstructed(void) {
+     return !postfx_active() && !psx_host_ui_capture_active() &&
+-        !ov_needs_present() && !s_rth_ov.px[0] && !s_rth_ov.px[1] &&
+-        !s_rth_ov.px[2] && !s_rth_ov.px[3];
++        !ov_notext_needs_present() &&
++        /* s_rth_ov.px[0] is the OSD text, redrawn by the extra present; the
++         * other recorded overlays (volume, rewind, menu) still veto. */
++        !s_rth_ov.px[1] && !s_rth_ov.px[2] && !s_rth_ov.px[3];
+ }
+ 
+ static void present_vram_impl(int disp_x, int disp_y, int w, int h, int linear,
+diff --git a/runtime/src/gpu_vk_unlocked_thread.inc b/runtime/src/gpu_vk_unlocked_thread.inc
+index 21d830eb..c385ec79 100644
+--- a/runtime/src/gpu_vk_unlocked_thread.inc
++++ b/runtime/src/gpu_vk_unlocked_thread.inc
+@@ -92,6 +92,14 @@ static _Atomic uint32_t st_pairs, st_pair_stale, st_e_skipped, st_e_veto_osd, st
+                         st_e_veto_crop, st_e_veto_other, st_e_wait_max_us;
+ static uint64_t st_cyc0;
+ 
++/* Host OSD text over sampler-presented frames: this thread's own staging
++ * buffer (never the emulation thread's s_osd_buf). Other overlays (volume,
++ * rewind, host menu) stay a veto: vk_osd_any() still checks them. */
++static VkBuffer       s_ut_osd_buf = VK_NULL_HANDLE;
++static VkDeviceMemory s_ut_osd_mem = VK_NULL_HANDLE;
++static void          *s_ut_osd_map = NULL;
++static VkDeviceSize   s_ut_osd_cap = 0;
++
+ static int ut_is_sampler_thread(void) { return t_ut_sampler; }
+ static uint64_t ut_output_version(void) { return s_ut_out_version; }
+ static uint64_t ut_ms_ticks(double ms) { return (uint64_t)(ms * (double)SDL_GetPerformanceFrequency() / 1000.0); }
+@@ -199,14 +207,54 @@ static UtPair *ut_pair_at(uint64_t D) {
+ }
+ 
+ static int vk_osd_any(void) {
++    /* OSD text is drawn by the sampler's present (ut_osd_blit), so it no
++     * longer vetoes extras. Volume/rewind/menu overlays still do. */
+     const uint32_t *px = NULL; int w = 0, h = 0;
+-    if (host_osd_image(&px, &w, &h) && px) return 1;
+-    px = NULL; if (host_osd_volume_image(&px, &w, &h) && px) return 1;
++    if (host_osd_volume_image(&px, &w, &h) && px) return 1;
+     px = NULL; if (psx_rewind_overlay_image(&px, &w, &h) && px) return 1;
+     px = NULL; if (psx_host_menu_overlay_image(&px, &w, &h) && px) return 1;
+     return 0;
+ }
+ 
++/* Copy the host OSD text onto a sampler-presented swapchain image. The image
++ * is TRANSFER_DST_OPTIMAL (after the present pass); the caller's barrier then
++ * moves it to PRESENT_SRC. Same packing as vk_osd_blit (BGRA swapchains). */
++static void ut_osd_blit(VkCommandBuffer cb, VkImage sc) {
++    const uint32_t *px = NULL;
++    int w = 0, h = 0;
++    if (!host_osd_image(&px, &w, &h) || !px || w <= 0 || h <= 0) return;
++    if (s_sc_format != VK_FORMAT_B8G8R8A8_UNORM &&
++        s_sc_format != VK_FORMAT_B8G8R8A8_SRGB) return;
++    const VkDeviceSize bytes = (VkDeviceSize)w * (VkDeviceSize)h * 4u;
++    if (bytes > s_ut_osd_cap) {
++        p_vkQueueWaitIdle(s_queue);
++        if (s_ut_osd_buf) staging_destroy(s_ut_osd_buf, s_ut_osd_mem);
++        s_ut_osd_buf = VK_NULL_HANDLE; s_ut_osd_mem = VK_NULL_HANDLE;
++        s_ut_osd_map = NULL; s_ut_osd_cap = 0;
++        if (!make_staging(bytes, &s_ut_osd_buf, &s_ut_osd_mem, &s_ut_osd_map)) return;
++        s_ut_osd_cap = bytes;
++    }
++    memcpy(s_ut_osd_map, px, (size_t)bytes);
++    const int margin = 8;
++    int dw = w, dh = h;
++    if (margin + dw > (int)s_sc_extent.width) dw = (int)s_sc_extent.width - margin;
++    if (margin + dh > (int)s_sc_extent.height) dh = (int)s_sc_extent.height - margin;
++    if (dw < 1 || dh < 1) return;
++    VkBufferImageCopy bc = {0};
++    bc.bufferOffset = 0;
++    bc.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
++    bc.imageSubresource.layerCount = 1;
++    bc.imageOffset.x = margin;
++    bc.imageOffset.y = margin;
++    bc.imageExtent.width = (uint32_t)dw;
++    bc.imageExtent.height = (uint32_t)dh;
++    bc.imageExtent.depth = 1;
++    bc.bufferRowLength = (uint32_t)w;
++    bc.bufferImageHeight = (uint32_t)h;
++    p_vkCmdCopyBufferToImage(cb, s_ut_osd_buf, sc,
++                             VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bc);
++}
++
+ /* Other E presents (FMV, wide, blank, extras): a window they fall in is E's. */
+ static void ut_e_veto_at(uint64_t D) {
+     if (!s_ut_ok || !D) return;
+@@ -710,6 +758,7 @@ static int ut_present_slot(const UtSlot *sl, const UtPair *p, uint64_t target) {
+         sc_clear_black(cb, sc);
+         st_present_fail++;
+     }
++    ut_osd_blit(cb, sc);
+     img_barrier(cb, sc, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
+                 VK_ACCESS_TRANSFER_WRITE_BIT, 0, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT);
+     p_vkEndCommandBuffer(cb);
+@@ -725,6 +774,9 @@ static int ut_present_slot(const UtSlot *sl, const UtPair *p, uint64_t target) {
+     DpItem it;
+     it.sc = s_swapchain; it.sem = s_sem_present[idx]; it.img = idx; it.kind = 3; it.target = target;
+     dp_enqueue(&it);
++    psx_video_telemetry_compose(PSX_VIDEO_VULKAN, s_scale, 0, 0,
++                                (int)s_sc_extent.width, (int)s_sc_extent.height, 0, 0);
++    psx_video_telemetry_present(1);
+     ok = fb != VK_NULL_HANDLE;
+ out:
+     SDL_UnlockMutex(s_ut_scmx);
+diff --git a/runtime/src/main.cpp b/runtime/src/main.cpp
+index c624e596..bc5af50c 100644
+--- a/runtime/src/main.cpp
++++ b/runtime/src/main.cpp
+@@ -6059,6 +6059,124 @@ static void sdl_audio_update(int hard_mute_active, int turbo_sink_active) {
+ #define PAD_CROSS    (1 << 14)
+ #define PAD_SQUARE   (1 << 15)
+ 
++/* ── XInput fallback bridge ────────────────────────────────────────────────
++ * SDL 3.4.10 enumerates zero joysticks for some USB Xbox pads on Windows 11
++ * (XInput itself reports the pad in slot 0 with full capabilities), so the
++ * launcher shows "no gamepad connected" and the game gets no pad. When SDL
++ * sees no joystick at startup but XInput does, attach a virtual SDL gamepad
++ * and drive it from XInput every frame. The whole existing input path then
++ * runs unchanged; nothing here is title-specific. */
++#ifdef _WIN32
++struct XibGamepad {
++    WORD  wButtons;
++    BYTE  bLeftTrigger;
++    BYTE  bRightTrigger;
++    SHORT sThumbLX;
++    SHORT sThumbLY;
++    SHORT sThumbRX;
++    SHORT sThumbRY;
++};
++struct XibState {
++    DWORD dwPacketNumber;
++    XibGamepad Gamepad;
++};
++typedef DWORD (WINAPI *XibGetStateFn)(DWORD, XibState*);
++static XibGetStateFn s_xib_getstate = nullptr;
++static SDL_JoystickID s_xib_virtual = 0;
++static SDL_Joystick* s_xib_handle = nullptr;
++static bool s_xib_attempted = false;
++
++static void SDLCALL xinput_bridge_pump(void* userdata);
++
++static void xinput_bridge_attach(void) {
++    if (s_xib_attempted) return;
++    s_xib_attempted = true;
++    if (SDL_NumJoysticks() > 0) return;   /* a real device is visible already */
++    HMODULE lib = LoadLibraryA("xinput1_4.dll");
++    if (!lib) lib = LoadLibraryA("xinput9_1_0.dll");
++    if (!lib) return;
++    s_xib_getstate = (XibGetStateFn)(void*)GetProcAddress(lib, "XInputGetState");
++    if (!s_xib_getstate) return;
++    XibState probe;
++    ZeroMemory(&probe, sizeof(probe));
++    if (s_xib_getstate(0, &probe) != ERROR_SUCCESS) return;  /* no pad in slot 0 */
++    SDL_VirtualJoystickDesc desc;
++    SDL_INIT_INTERFACE(&desc);
++    desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
++    desc.naxes = 6;
++    desc.nbuttons = 15;
++    desc.name = "Xbox Controller (XInput)";
++    desc.Update = xinput_bridge_pump;
++    s_xib_virtual = SDL_AttachVirtualJoystick(&desc);
++    if (s_xib_virtual == 0) { s_xib_getstate = nullptr; return; }
++    s_xib_handle = SDL_OpenJoystick(s_xib_virtual);
++    char guid[64];
++    SDL_GUIDToString(SDL_GetJoystickGUIDForID(s_xib_virtual), guid, (int)sizeof(guid));
++    char mapping[512];
++    snprintf(mapping, sizeof(mapping),
++             "%s,Xbox Controller (XInput),"
++             "a:b0,b:b1,x:b2,y:b3,back:b6,start:b7,leftstick:b8,rightstick:b9,"
++             "leftshoulder:b4,rightshoulder:b5,"
++             "dpup:b10,dpdown:b11,dpleft:b12,dpright:b13,"
++             "leftx:a0,lefty:a1,rightx:a2,righty:a3,"
++             "lefttrigger:a4,righttrigger:a5,", guid);
++    SDL_AddGamepadMapping(mapping);
++}
++
++static void xinput_bridge_update(void) {
++    if (!s_xib_handle || !s_xib_getstate) return;
++    XibState st;
++    ZeroMemory(&st, sizeof(st));
++    if (s_xib_getstate(0, &st) != ERROR_SUCCESS) return;
++    const XibGamepad& g = st.Gamepad;
++    const WORD b = g.wButtons;
++    /* These are RAW JOYSTICK button indices, not SDL_GamepadButton values:
++     * the virtual device's buttons are mapped to gamepad buttons by the
++     * mapping string above (a:b0 ... dpright:b13), and SDL's gamepad enum
++     * ordering differs from that index order. */
++    struct XibButton { WORD x; int index; };
++    static const XibButton buttons[] = {
++        { 0x1000, 0 },   /* A  -> Cross    */
++        { 0x2000, 1 },   /* B  -> Circle   */
++        { 0x4000, 2 },   /* X  -> Square   */
++        { 0x8000, 3 },   /* Y  -> Triangle */
++        { 0x0100, 4 },   /* LB -> L1       */
++        { 0x0200, 5 },   /* RB -> R1       */
++        { 0x0020, 6 },   /* Back -> Select */
++        { 0x0010, 7 },   /* Start -> Start */
++        { 0x0040, 8 },   /* LS -> L3       */
++        { 0x0080, 9 },   /* RS -> R3       */
++        { 0x0001, 10 },  /* D-pad up       */
++        { 0x0002, 11 },  /* D-pad down     */
++        { 0x0004, 12 },  /* D-pad left     */
++        { 0x0008, 13 },  /* D-pad right    */
++    };
++    for (const auto& entry : buttons)
++        SDL_SetJoystickVirtualButton(s_xib_handle, entry.index, (b & entry.x) != 0);
++    /* XInput +Y is up; SDL's axis convention is negative = up. */
++    SDL_SetJoystickVirtualAxis(s_xib_handle, SDL_GAMEPAD_AXIS_LEFTX, g.sThumbLX);
++    SDL_SetJoystickVirtualAxis(s_xib_handle, SDL_GAMEPAD_AXIS_LEFTY, (Sint16)(-g.sThumbLY));
++    SDL_SetJoystickVirtualAxis(s_xib_handle, SDL_GAMEPAD_AXIS_RIGHTX, g.sThumbRX);
++    SDL_SetJoystickVirtualAxis(s_xib_handle, SDL_GAMEPAD_AXIS_RIGHTY, (Sint16)(-g.sThumbRY));
++    /* SDL maps a virtual joystick axis (-32768..32767) onto the gamepad
++     * trigger range (0..32767), so 0 would read as half-pulled. Bias by
++     * -32768 so rest is 0 and a full pull is the maximum. */
++    SDL_SetJoystickVirtualAxis(s_xib_handle, SDL_GAMEPAD_AXIS_LEFT_TRIGGER,
++                                 (Sint16)((int)g.bLeftTrigger * 128 - 32768));
++    SDL_SetJoystickVirtualAxis(s_xib_handle, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER,
++                                 (Sint16)((int)g.bRightTrigger * 128 - 32768));
++}
++
++/* SDL calls this from its own joystick update pump (launcher AND game loop),
++ * which is what makes the bridged pad live outside the game's frame hook. */
++static void SDLCALL xinput_bridge_pump(void* /*userdata*/) {
++    xinput_bridge_update();
++}
++#else
++static void xinput_bridge_attach(void) {}
++static void xinput_bridge_update(void) {}
++#endif
++
+ struct ControllerSource {
+     enum class Kind {
+         None,
+@@ -11118,6 +11236,12 @@ static NetplayVblankEpilogue sdl_vblank_present_body(void) {
+                     ? (double)g_frame_interpolation_fps
+                     : g_host_refresh_hz;
+             }
++            /* The OSD and the window title both report the host presentation
++             * cadence, including frames presented by the Vulkan sampler thread
++             * or the OpenGL display-rate path. Measure once per second. */
++            PsxPresentCadence cadence{};
++            psx_video_telemetry_cadence(1000, 0, &cadence);
++            const double present_fps = cadence.fps;
+             if (!g_headless && sdl_window) {
+                 char title[256];
+                 if (display_fps > 0.0) {
+@@ -11129,13 +11253,10 @@ static NetplayVblankEpilogue sdl_vblank_present_body(void) {
+                              s_fps_base_title.c_str(), fps, speed);
+                 }
+                 {
+-                    PsxPresentCadence cadence{};
+-                    psx_video_telemetry_cadence(1000, 0, &cadence);
+-                    const double sfps = cadence.fps;
+                     const unsigned hitch = cadence.hitches, worst = cadence.max_us / 1000;
+                     size_t l = strlen(title);
+                     snprintf(title + l, sizeof(title) - l, " [Present %.1f fps, %u hitch, max %u ms]",
+-                             sfps, hitch, worst);
++                             present_fps, hitch, worst);
+                 }
+                 SDL_SetWindowTitle(sdl_window, title);
+             }
+@@ -11143,11 +11264,11 @@ static NetplayVblankEpilogue sdl_vblank_present_body(void) {
+                 char osd[96];
+                 if (display_fps > 0.0) {
+                     snprintf(osd, sizeof(osd),
+-                             "Game %.0f FPS  %.2fx | Display %.0f FPS",
+-                             fps, speed, display_fps);
++                             "Game %.0f FPS  %.2fx | Display %.0f FPS | Present %.1f FPS",
++                             fps, speed, display_fps, present_fps);
+                 } else {
+-                    snprintf(osd, sizeof(osd), "Game %.0f FPS  %.2fx",
+-                             fps, speed);
++                    snprintf(osd, sizeof(osd), "Game %.0f FPS  %.2fx | Present %.1f FPS",
++                             fps, speed, present_fps);
+                 }
+                 host_osd_set_status(osd);
+             }
+@@ -11314,6 +11435,7 @@ static NetplayVblankEpilogue sdl_vblank_present_body(void) {
+         /* New frame: the low-latency re-sample later this frame reuses this
+          * frame's mod controller source sample (callback runs once). */
+         mod_controller_source_begin_frame();
++        xinput_bridge_update();
+         s_replay_terminal_boundary = false;
+         if (!psx_selfcheck_input_locked()) replay_frame_boundary(override);
+         if (!psx_selfcheck_replay_input()) {
+@@ -21727,7 +21849,13 @@ int main(int argc, char** argv) {
+ #ifdef SDL_HINT_WINDOWS_DPI_SCALING
+     SDL_SetHint(SDL_HINT_WINDOWS_DPI_SCALING, "0");
+ #endif
++    /* Physical Xbox pads are XInput devices. SDL's RawInput backend claims
++     * them without handing them over, so the launcher enumerates zero
++     * gamepads while XInput itself sees slot 0. The game path already
++     * disables RawInput; do it here too, before the launcher's SDL_Init. */
++    SDL_SetHint(SDL_HINT_JOYSTICK_RAWINPUT, "0");
+         if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) == 0) {
++            xinput_bridge_attach();
+             launcher_boot_timing_mark("host:after_sdl_init");
+             recomp_launcher_set_preserve_sdl(1);
+             int lr = 2; /* 0 = launch, 1 = quit, 2 = unavailable */
+@@ -23593,6 +23721,7 @@ session_reboot:
+                 std::string("The video system could not be started, so the game "
+                             "cannot start.\n\nSDL_Init: ") + SDL_GetError());
+         }
++        xinput_bridge_attach();
+     }
+     load_input_config(argv[0]);
+     /* The launcher / settings.toml / game.toml deadzone (when set) is the
+diff --git a/runtime/src/presentation_gpu.inc b/runtime/src/presentation_gpu.inc
+index c5f6f930..66cd1c22 100644
+--- a/runtime/src/presentation_gpu.inc
++++ b/runtime/src/presentation_gpu.inc
+@@ -407,6 +407,18 @@ static uint64_t presentation_display_tick(void *user, uint64_t now) {
+     present_target_quad(s_pgpu_color, VRAM_W, VRAM_H, crop[0], crop[1], crop[2],
+                         crop[3], s_display_sample.linear, lx, ly, lw, lh, 1, 1,
+                         s_pgpu_scale);
++    /* Host OSD text belongs on the in-between image too, so the F overlay
++     * reports the real present rate while the extras keep playing. */
++    if (!psx_capture_active()) {
++        const uint32_t *opx = NULL;
++        int ow = 0, oh = 0, ui = wh / 480;
++        if (ui < 1) ui = 1;
++        if (ui > 8) ui = 8;
++        const int margin = 8 * ui;
++        if (ov_image(0, &opx, &ow, &oh) && opx)
++            gl_draw_osd_image(opx, ow, oh, ow * ui, oh * ui,
++                              margin, margin, ww, wh);
++    }
+     psx_host_hud_draw(ww, wh);
+     psx_host_overlay_draw(ww, wh);
+     if (rt_now_ns() >= slot.expires_ns || psx_host_ui_capture_active() ||
+@@ -417,6 +429,7 @@ static uint64_t presentation_display_tick(void *user, uint64_t now) {
+     }
+     seq_grab(s_pgpu_fbo, crop[0], crop[1], crop[2], crop[3], s_pgpu_scale, 1);
+     gl_present_swap_at(slot.target_ns, slot.expires_ns);
++    host_osd_present_done();
+     atomic_fetch_add(&s_display_rate_submitted, 1);
+ 
+     s_display_sample.version = 0;

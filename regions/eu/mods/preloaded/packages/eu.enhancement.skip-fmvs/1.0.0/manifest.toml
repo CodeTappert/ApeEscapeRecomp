@@ -1,0 +1,23 @@
+format_version = 5
+id = "eu.enhancement.skip-fmvs"
+version = "1.0.0"
+name = "Ape Escape (Germany) FMV Skipping"
+author = "port of mstan's Ape Escape FMV Skipping"
+description = "Fast-forwards full-motion videos while preserving their normal game-side completion behavior."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCES-01564"
+disc_sha256 = "53163e5a00ee0947c56e5b22d7c4e0bf564b459b791ce27603c61bf6e6a3df16"
+
+[[feature]]
+id = "skip-fmvs"
+name = "Skip FMVs"
+description = "Mute and rapidly advance full-motion videos instead of playing them in real time."
+group = "Gameplay"
+default_enabled = true
+
+[[plugin]]
+feature = "skip-fmvs"
+id = "eu.fmv.skip"

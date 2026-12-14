@@ -1,0 +1,318 @@
+{
+  "us_config": "..\\ape-us-ref\\game.toml",
+  "exe": "SCES_020.29",
+  "resolved": [],
+  "ambiguous": [
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80043D70",
+      "expected": "0x0062102A",
+      "candidates": [
+        "0x8001F58C",
+        "0x800287B4",
+        "0x8002BC78",
+        "0x8002BCA4",
+        "0x8002BCC4",
+        "0x80040088",
+        "0x8004067C",
+        "0x80040690"
+      ],
+      "count": 56
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80043D94",
+      "expected": "0x28821001",
+      "candidates": [
+        "0x800188B0",
+        "0x8001913C",
+        "0x80019A34",
+        "0x8001A034",
+        "0x8001A890",
+        "0x8001B6B4",
+        "0x80043DB4",
+        "0x80045054"
+      ],
+      "count": 10
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017228",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017238",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017414",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017424",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017580",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017590",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017798",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x800177A8",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x800179B4",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x800179C4",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017BF0",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    },
+    {
+      "kind": "cull.keep",
+      "us_address": "0x80017C00",
+      "expected": "0x0082102A",
+      "candidates": [
+        "0x80017248",
+        "0x80017258",
+        "0x80017274",
+        "0x80017288",
+        "0x80017434",
+        "0x80017444",
+        "0x80017460",
+        "0x80017474"
+      ],
+      "count": 95
+    }
+  ],
+  "unresolved": [
+    {
+      "kind": "slti_sites",
+      "us_address": "0x8004AB64",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "bias_sites",
+      "us_address": "0x80059d28",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "bias_sites",
+      "us_address": "0x800699f4",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "bias_sites",
+      "us_address": "0x8006ae04",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "bias_sites",
+      "us_address": "0x8006d87c",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "bias_sites",
+      "us_address": "0x8006de40",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "bias_sites",
+      "us_address": "0x8006f14c",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "bias_sites",
+      "us_address": "0x8006f538",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "bias_sites",
+      "us_address": "0x80084430",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "range_sites",
+      "us_address": "0x80059d30",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "range_sites",
+      "us_address": "0x800699fc",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "range_sites",
+      "us_address": "0x8006ae0c",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "range_sites",
+      "us_address": "0x8006d884",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "range_sites",
+      "us_address": "0x8006de44",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "range_sites",
+      "us_address": "0x8006f150",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "range_sites",
+      "us_address": "0x8006f540",
+      "reason": "address-only site"
+    },
+    {
+      "kind": "range_sites",
+      "us_address": "0x80084434",
+      "reason": "address-only site"
+    }
+  ]
+}

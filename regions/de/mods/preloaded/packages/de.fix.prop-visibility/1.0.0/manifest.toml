@@ -1,0 +1,23 @@
+format_version = 5
+id = "de.fix.prop-visibility"
+version = "1.0.0"
+name = "Ape Escape (Germany) Prop Visibility"
+author = "port of mstan's Ape Escape Prop Visibility"
+description = "Keeps resident mailboxes visible inside the terrain renderer's distance bound."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCES-02029"
+disc_sha256 = "42c6f319030249a9eb06133aadb0daab2a8b1294d9db889b85edd5066b920ef6"
+
+[[feature]]
+id = "prop-visibility"
+name = "Prop visibility correction"
+description = "Aligns the mailbox render distance with the current resident-world far plane."
+default_enabled = true
+hidden = true
+
+[[plugin]]
+feature = "prop-visibility"
+id = "de.fix.prop-visibility"

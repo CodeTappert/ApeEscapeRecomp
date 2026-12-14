@@ -1,0 +1,1963 @@
+{
+  "exe": "SCES_020.29",
+  "load_address": "0x80010000",
+  "text_size": "0x000A5000",
+  "destinations": [
+    "0x8013D000",
+    "0x80136000",
+    "0x80146000",
+    "0x80154000",
+    "0x8013A000"
+  ],
+  "area_records": [
+    {
+      "record_va": "0x800A72B0",
+      "member": 396,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A72D8",
+      "member": 397,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7300",
+      "member": 397,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7328",
+      "member": 397,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7350",
+      "member": 398,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7378",
+      "member": 398,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A73A0",
+      "member": 398,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A73C8",
+      "member": 398,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A73F0",
+      "member": 398,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7418",
+      "member": 399,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7440",
+      "member": 399,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7468",
+      "member": 399,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7490",
+      "member": 399,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A74B8",
+      "member": 400,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A74E0",
+      "member": 400,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7508",
+      "member": 400,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7530",
+      "member": 400,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7558",
+      "member": 401,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7580",
+      "member": 401,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A75A8",
+      "member": 402,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A75D0",
+      "member": 402,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A75F8",
+      "member": 409,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7620",
+      "member": 409,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7648",
+      "member": 409,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7670",
+      "member": 409,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7698",
+      "member": 409,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A76C0",
+      "member": 403,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A76E8",
+      "member": 404,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7710",
+      "member": 404,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7738",
+      "member": 404,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7760",
+      "member": 405,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7788",
+      "member": 405,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A77B0",
+      "member": 405,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A77D8",
+      "member": 406,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7800",
+      "member": 406,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7828",
+      "member": 406,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7850",
+      "member": 407,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7878",
+      "member": 407,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A78A0",
+      "member": 407,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A78C8",
+      "member": 407,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A78F0",
+      "member": 407,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7918",
+      "member": 408,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7940",
+      "member": 408,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7968",
+      "member": 408,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7990",
+      "member": 408,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A79B8",
+      "member": 408,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A79E0",
+      "member": 408,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7A08",
+      "member": 408,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7A30",
+      "member": 410,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7A58",
+      "member": 410,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7A80",
+      "member": 410,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7AA8",
+      "member": 411,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7AD0",
+      "member": 411,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7AF8",
+      "member": 411,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7B20",
+      "member": 412,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7B48",
+      "member": 412,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7B70",
+      "member": 412,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7B98",
+      "member": 412,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7BC0",
+      "member": 413,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7BE8",
+      "member": 413,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7C10",
+      "member": 413,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7C38",
+      "member": 413,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7C60",
+      "member": 413,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7C88",
+      "member": 414,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7CB0",
+      "member": 415,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7CD8",
+      "member": 416,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7D00",
+      "member": 416,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7D28",
+      "member": 417,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7D50",
+      "member": 418,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7D78",
+      "member": 418,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7D98",
+      "member": 256,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7DA0",
+      "member": 418,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7DA8",
+      "member": 257,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7DB8",
+      "member": 258,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7DC0",
+      "member": 259,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7DC8",
+      "member": 418,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7DD0",
+      "member": 260,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7DE0",
+      "member": 258,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7DE8",
+      "member": 261,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7DF0",
+      "member": 418,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7DF8",
+      "member": 262,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7E08",
+      "member": 263,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7E10",
+      "member": 264,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7E18",
+      "member": 419,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7E20",
+      "member": 265,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7E30",
+      "member": 266,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7E38",
+      "member": 267,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7E40",
+      "member": 420,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7E48",
+      "member": 268,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7E58",
+      "member": 266,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7E60",
+      "member": 269,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7E68",
+      "member": 420,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7E70",
+      "member": 270,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7E80",
+      "member": 266,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7E88",
+      "member": 271,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7E90",
+      "member": 420,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7E98",
+      "member": 272,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7EA8",
+      "member": 266,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7EB0",
+      "member": 273,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7EB8",
+      "member": 423,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7EC0",
+      "member": 274,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7ED0",
+      "member": 266,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7ED8",
+      "member": 275,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7EE0",
+      "member": 420,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7EE8",
+      "member": 276,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7EF8",
+      "member": 277,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7F00",
+      "member": 278,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7F08",
+      "member": 421,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7F10",
+      "member": 279,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7F20",
+      "member": 266,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7F28",
+      "member": 280,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7F30",
+      "member": 420,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7F38",
+      "member": 281,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7F48",
+      "member": 266,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7F50",
+      "member": 282,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7F58",
+      "member": 420,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7F60",
+      "member": 283,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7F70",
+      "member": 277,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7F78",
+      "member": 284,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7F80",
+      "member": 422,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7F88",
+      "member": 285,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7F98",
+      "member": 287,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7FA0",
+      "member": 425,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7FA8",
+      "member": 288,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7FB8",
+      "member": 290,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7FC0",
+      "member": 425,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7FC8",
+      "member": 291,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7FD8",
+      "member": 292,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A7FE0",
+      "member": 293,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A7FE8",
+      "member": 424,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A7FF0",
+      "member": 294,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8000",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A8008",
+      "member": 311,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8010",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8018",
+      "member": 312,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8028",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A8030",
+      "member": 313,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8038",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8040",
+      "member": 314,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8050",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A8058",
+      "member": 315,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8060",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8068",
+      "member": 316,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8078",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A8080",
+      "member": 317,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8088",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8090",
+      "member": 318,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A80A0",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A80A8",
+      "member": 319,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A80B0",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A80B8",
+      "member": 320,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A80C8",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A80D0",
+      "member": 321,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A80D8",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A80E0",
+      "member": 322,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A80F0",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A80F8",
+      "member": 323,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8100",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8108",
+      "member": 324,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8118",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A8120",
+      "member": 325,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8128",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8130",
+      "member": 326,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8140",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A8148",
+      "member": 327,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8150",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8158",
+      "member": 328,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8168",
+      "member": 310,
+      "postprocess": 2,
+      "destination": "0x80146000"
+    },
+    {
+      "record_va": "0x800A8170",
+      "member": 329,
+      "postprocess": 1,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8178",
+      "member": 426,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8180",
+      "member": 330,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A81A0",
+      "member": 397,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A81B0",
+      "member": 297,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A81D0",
+      "member": 398,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A81E0",
+      "member": 300,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8200",
+      "member": 400,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8210",
+      "member": 303,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8230",
+      "member": 401,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8240",
+      "member": 306,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800A8260",
+      "member": 410,
+      "postprocess": 0,
+      "destination": "0x8013D000"
+    },
+    {
+      "record_va": "0x800A8270",
+      "member": 309,
+      "postprocess": 0,
+      "destination": "0x80154000"
+    },
+    {
+      "record_va": "0x800AFB04",
+      "member": 385,
+      "postprocess": 0,
+      "destination": "0x80136000"
+    },
+    {
+      "record_va": "0x800AFB14",
+      "member": 385,
+      "postprocess": 0,
+      "destination": "0x80136000"
+    },
+    {
+      "record_va": "0x800AFBE4",
+      "member": 429,
+      "postprocess": 0,
+      "destination": "0x80136000"
+    },
+    {
+      "record_va": "0x800AFBEC",
+      "member": 430,
+      "postprocess": 0,
+      "destination": "0x80136000"
+    },
+    {
+      "record_va": "0x800AFBF4",
+      "member": 430,
+      "postprocess": 0,
+      "destination": "0x80136000"
+    }
+  ],
+  "mode_records": [
+    {
+      "record_va": "0x800A72AC",
+      "entry": "0x80154000",
+      "member": 396
+    },
+    {
+      "record_va": "0x800A72D4",
+      "entry": "0x80154000",
+      "member": 397
+    },
+    {
+      "record_va": "0x800A72FC",
+      "entry": "0x80154000",
+      "member": 397
+    },
+    {
+      "record_va": "0x800A7324",
+      "entry": "0x80154000",
+      "member": 397
+    },
+    {
+      "record_va": "0x800A734C",
+      "entry": "0x80154000",
+      "member": 398
+    },
+    {
+      "record_va": "0x800A7374",
+      "entry": "0x80154000",
+      "member": 398
+    },
+    {
+      "record_va": "0x800A739C",
+      "entry": "0x80154000",
+      "member": 398
+    },
+    {
+      "record_va": "0x800A73C4",
+      "entry": "0x80154000",
+      "member": 398
+    },
+    {
+      "record_va": "0x800A73EC",
+      "entry": "0x80154000",
+      "member": 398
+    },
+    {
+      "record_va": "0x800A7414",
+      "entry": "0x80154000",
+      "member": 399
+    },
+    {
+      "record_va": "0x800A743C",
+      "entry": "0x80154000",
+      "member": 399
+    },
+    {
+      "record_va": "0x800A7464",
+      "entry": "0x80154000",
+      "member": 399
+    },
+    {
+      "record_va": "0x800A748C",
+      "entry": "0x80154000",
+      "member": 399
+    },
+    {
+      "record_va": "0x800A74B4",
+      "entry": "0x80154000",
+      "member": 400
+    },
+    {
+      "record_va": "0x800A74DC",
+      "entry": "0x80154000",
+      "member": 400
+    },
+    {
+      "record_va": "0x800A7504",
+      "entry": "0x80154000",
+      "member": 400
+    },
+    {
+      "record_va": "0x800A752C",
+      "entry": "0x80154000",
+      "member": 400
+    },
+    {
+      "record_va": "0x800A7554",
+      "entry": "0x80154000",
+      "member": 401
+    },
+    {
+      "record_va": "0x800A757C",
+      "entry": "0x80154000",
+      "member": 401
+    },
+    {
+      "record_va": "0x800A75A4",
+      "entry": "0x80154000",
+      "member": 402
+    },
+    {
+      "record_va": "0x800A75CC",
+      "entry": "0x80154000",
+      "member": 402
+    },
+    {
+      "record_va": "0x800A75F4",
+      "entry": "0x80154000",
+      "member": 409
+    },
+    {
+      "record_va": "0x800A761C",
+      "entry": "0x80154000",
+      "member": 409
+    },
+    {
+      "record_va": "0x800A7644",
+      "entry": "0x80154000",
+      "member": 409
+    },
+    {
+      "record_va": "0x800A766C",
+      "entry": "0x80154000",
+      "member": 409
+    },
+    {
+      "record_va": "0x800A7694",
+      "entry": "0x80154000",
+      "member": 409
+    },
+    {
+      "record_va": "0x800A76BC",
+      "entry": "0x80154000",
+      "member": 403
+    },
+    {
+      "record_va": "0x800A76E4",
+      "entry": "0x80154000",
+      "member": 404
+    },
+    {
+      "record_va": "0x800A770C",
+      "entry": "0x80154000",
+      "member": 404
+    },
+    {
+      "record_va": "0x800A7734",
+      "entry": "0x80154000",
+      "member": 404
+    },
+    {
+      "record_va": "0x800A775C",
+      "entry": "0x80154000",
+      "member": 405
+    },
+    {
+      "record_va": "0x800A7784",
+      "entry": "0x80154000",
+      "member": 405
+    },
+    {
+      "record_va": "0x800A77AC",
+      "entry": "0x80154000",
+      "member": 405
+    },
+    {
+      "record_va": "0x800A77D4",
+      "entry": "0x80154000",
+      "member": 406
+    },
+    {
+      "record_va": "0x800A77FC",
+      "entry": "0x80154000",
+      "member": 406
+    },
+    {
+      "record_va": "0x800A7824",
+      "entry": "0x80154000",
+      "member": 406
+    },
+    {
+      "record_va": "0x800A784C",
+      "entry": "0x80154000",
+      "member": 407
+    },
+    {
+      "record_va": "0x800A7874",
+      "entry": "0x80154000",
+      "member": 407
+    },
+    {
+      "record_va": "0x800A789C",
+      "entry": "0x80154000",
+      "member": 407
+    },
+    {
+      "record_va": "0x800A78C4",
+      "entry": "0x80154000",
+      "member": 407
+    },
+    {
+      "record_va": "0x800A78EC",
+      "entry": "0x80154000",
+      "member": 407
+    },
+    {
+      "record_va": "0x800A7914",
+      "entry": "0x80154000",
+      "member": 408
+    },
+    {
+      "record_va": "0x800A793C",
+      "entry": "0x80154000",
+      "member": 408
+    },
+    {
+      "record_va": "0x800A7964",
+      "entry": "0x80154000",
+      "member": 408
+    },
+    {
+      "record_va": "0x800A798C",
+      "entry": "0x80154000",
+      "member": 408
+    },
+    {
+      "record_va": "0x800A79B4",
+      "entry": "0x80154000",
+      "member": 408
+    },
+    {
+      "record_va": "0x800A79DC",
+      "entry": "0x80154000",
+      "member": 408
+    },
+    {
+      "record_va": "0x800A7A04",
+      "entry": "0x80154000",
+      "member": 408
+    },
+    {
+      "record_va": "0x800A7A2C",
+      "entry": "0x80154000",
+      "member": 410
+    },
+    {
+      "record_va": "0x800A7A54",
+      "entry": "0x80154000",
+      "member": 410
+    },
+    {
+      "record_va": "0x800A7A7C",
+      "entry": "0x80154000",
+      "member": 410
+    },
+    {
+      "record_va": "0x800A7AA4",
+      "entry": "0x80154000",
+      "member": 411
+    },
+    {
+      "record_va": "0x800A7ACC",
+      "entry": "0x80154000",
+      "member": 411
+    },
+    {
+      "record_va": "0x800A7AF4",
+      "entry": "0x80154000",
+      "member": 411
+    },
+    {
+      "record_va": "0x800A7B1C",
+      "entry": "0x80154000",
+      "member": 412
+    },
+    {
+      "record_va": "0x800A7B44",
+      "entry": "0x80154000",
+      "member": 412
+    },
+    {
+      "record_va": "0x800A7B6C",
+      "entry": "0x80154000",
+      "member": 412
+    },
+    {
+      "record_va": "0x800A7B94",
+      "entry": "0x80154000",
+      "member": 412
+    },
+    {
+      "record_va": "0x800A7BBC",
+      "entry": "0x80154000",
+      "member": 413
+    },
+    {
+      "record_va": "0x800A7BE4",
+      "entry": "0x80154000",
+      "member": 413
+    },
+    {
+      "record_va": "0x800A7C0C",
+      "entry": "0x80154000",
+      "member": 413
+    },
+    {
+      "record_va": "0x800A7C34",
+      "entry": "0x80154000",
+      "member": 413
+    },
+    {
+      "record_va": "0x800A7C5C",
+      "entry": "0x80154000",
+      "member": 413
+    },
+    {
+      "record_va": "0x800A7C84",
+      "entry": "0x80154000",
+      "member": 414
+    },
+    {
+      "record_va": "0x800A7CAC",
+      "entry": "0x80154000",
+      "member": 415
+    },
+    {
+      "record_va": "0x800A7CD4",
+      "entry": "0x80154000",
+      "member": 416
+    },
+    {
+      "record_va": "0x800A7CFC",
+      "entry": "0x80154000",
+      "member": 416
+    },
+    {
+      "record_va": "0x800A7D24",
+      "entry": "0x80154000",
+      "member": 417
+    },
+    {
+      "record_va": "0x800A7D4C",
+      "entry": "0x80154000",
+      "member": 418
+    },
+    {
+      "record_va": "0x800A7D74",
+      "entry": "0x80154000",
+      "member": 418
+    },
+    {
+      "record_va": "0x800A7D9C",
+      "entry": "0x80154000",
+      "member": 418
+    },
+    {
+      "record_va": "0x800A7DA4",
+      "entry": "0x8013D000",
+      "member": 257
+    },
+    {
+      "record_va": "0x800A7DC4",
+      "entry": "0x80154000",
+      "member": 418
+    },
+    {
+      "record_va": "0x800A7DCC",
+      "entry": "0x8013D000",
+      "member": 260
+    },
+    {
+      "record_va": "0x800A7DEC",
+      "entry": "0x80154000",
+      "member": 418
+    },
+    {
+      "record_va": "0x800A7DF4",
+      "entry": "0x8013D000",
+      "member": 262
+    },
+    {
+      "record_va": "0x800A7E14",
+      "entry": "0x80154000",
+      "member": 419
+    },
+    {
+      "record_va": "0x800A7E1C",
+      "entry": "0x8013D000",
+      "member": 265
+    },
+    {
+      "record_va": "0x800A7E3C",
+      "entry": "0x80154000",
+      "member": 420
+    },
+    {
+      "record_va": "0x800A7E44",
+      "entry": "0x8013D000",
+      "member": 268
+    },
+    {
+      "record_va": "0x800A7E64",
+      "entry": "0x80154000",
+      "member": 420
+    },
+    {
+      "record_va": "0x800A7E6C",
+      "entry": "0x8013D000",
+      "member": 270
+    },
+    {
+      "record_va": "0x800A7E8C",
+      "entry": "0x80154000",
+      "member": 420
+    },
+    {
+      "record_va": "0x800A7E94",
+      "entry": "0x8013D000",
+      "member": 272
+    },
+    {
+      "record_va": "0x800A7EB4",
+      "entry": "0x80154000",
+      "member": 423
+    },
+    {
+      "record_va": "0x800A7EBC",
+      "entry": "0x8013D000",
+      "member": 274
+    },
+    {
+      "record_va": "0x800A7EDC",
+      "entry": "0x80154000",
+      "member": 420
+    },
+    {
+      "record_va": "0x800A7EE4",
+      "entry": "0x8013D000",
+      "member": 276
+    },
+    {
+      "record_va": "0x800A7F04",
+      "entry": "0x80154000",
+      "member": 421
+    },
+    {
+      "record_va": "0x800A7F0C",
+      "entry": "0x8013D000",
+      "member": 279
+    },
+    {
+      "record_va": "0x800A7F2C",
+      "entry": "0x80154000",
+      "member": 420
+    },
+    {
+      "record_va": "0x800A7F34",
+      "entry": "0x8013D000",
+      "member": 281
+    },
+    {
+      "record_va": "0x800A7F54",
+      "entry": "0x80154000",
+      "member": 420
+    },
+    {
+      "record_va": "0x800A7F5C",
+      "entry": "0x8013D000",
+      "member": 283
+    },
+    {
+      "record_va": "0x800A7F7C",
+      "entry": "0x80154000",
+      "member": 422
+    },
+    {
+      "record_va": "0x800A7F84",
+      "entry": "0x8013D000",
+      "member": 285
+    },
+    {
+      "record_va": "0x800A7F9C",
+      "entry": "0x80154000",
+      "member": 425
+    },
+    {
+      "record_va": "0x800A7FA4",
+      "entry": "0x8013D000",
+      "member": 288
+    },
+    {
+      "record_va": "0x800A7FBC",
+      "entry": "0x80154000",
+      "member": 425
+    },
+    {
+      "record_va": "0x800A7FC4",
+      "entry": "0x8013D000",
+      "member": 291
+    },
+    {
+      "record_va": "0x800A7FE4",
+      "entry": "0x80154000",
+      "member": 424
+    },
+    {
+      "record_va": "0x800A7FEC",
+      "entry": "0x8013D000",
+      "member": 294
+    },
+    {
+      "record_va": "0x800A800C",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A8014",
+      "entry": "0x8013D000",
+      "member": 312
+    },
+    {
+      "record_va": "0x800A8034",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A803C",
+      "entry": "0x8013D000",
+      "member": 314
+    },
+    {
+      "record_va": "0x800A805C",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A8064",
+      "entry": "0x8013D000",
+      "member": 316
+    },
+    {
+      "record_va": "0x800A8084",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A808C",
+      "entry": "0x8013D000",
+      "member": 318
+    },
+    {
+      "record_va": "0x800A80AC",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A80B4",
+      "entry": "0x8013D000",
+      "member": 320
+    },
+    {
+      "record_va": "0x800A80D4",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A80DC",
+      "entry": "0x8013D000",
+      "member": 322
+    },
+    {
+      "record_va": "0x800A80FC",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A8104",
+      "entry": "0x8013D000",
+      "member": 324
+    },
+    {
+      "record_va": "0x800A8124",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A812C",
+      "entry": "0x8013D000",
+      "member": 326
+    },
+    {
+      "record_va": "0x800A814C",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A8154",
+      "entry": "0x8013D000",
+      "member": 328
+    },
+    {
+      "record_va": "0x800A8174",
+      "entry": "0x80154000",
+      "member": 426
+    },
+    {
+      "record_va": "0x800A817C",
+      "entry": "0x8013D000",
+      "member": 330
+    },
+    {
+      "record_va": "0x800A819C",
+      "entry": "0x80154000",
+      "member": 397
+    },
+    {
+      "record_va": "0x800A81A4",
+      "entry": "0x8013D000",
+      "member": 296
+    },
+    {
+      "record_va": "0x800A81AC",
+      "entry": "0x801A0800",
+      "member": 297
+    },
+    {
+      "record_va": "0x800A81CC",
+      "entry": "0x80154000",
+      "member": 398
+    },
+    {
+      "record_va": "0x800A81D4",
+      "entry": "0x8013D000",
+      "member": 299
+    },
+    {
+      "record_va": "0x800A81DC",
+      "entry": "0x801A0800",
+      "member": 300
+    },
+    {
+      "record_va": "0x800A81FC",
+      "entry": "0x80154000",
+      "member": 400
+    },
+    {
+      "record_va": "0x800A8204",
+      "entry": "0x8013D000",
+      "member": 302
+    },
+    {
+      "record_va": "0x800A820C",
+      "entry": "0x801A0800",
+      "member": 303
+    },
+    {
+      "record_va": "0x800A822C",
+      "entry": "0x80154000",
+      "member": 401
+    },
+    {
+      "record_va": "0x800A8234",
+      "entry": "0x8013D000",
+      "member": 305
+    },
+    {
+      "record_va": "0x800A823C",
+      "entry": "0x801A0800",
+      "member": 306
+    },
+    {
+      "record_va": "0x800A825C",
+      "entry": "0x80154000",
+      "member": 410
+    },
+    {
+      "record_va": "0x800A8264",
+      "entry": "0x8013D000",
+      "member": 308
+    },
+    {
+      "record_va": "0x800A826C",
+      "entry": "0x801A0800",
+      "member": 309
+    },
+    {
+      "record_va": "0x800AFB00",
+      "entry": "0x80136000",
+      "member": 385
+    },
+    {
+      "record_va": "0x800AFB08",
+      "entry": "0x80136000",
+      "member": 385
+    },
+    {
+      "record_va": "0x800AFB10",
+      "entry": "0x801368A4",
+      "member": 385
+    },
+    {
+      "record_va": "0x800AFB18",
+      "entry": "0x80136000",
+      "member": 386
+    },
+    {
+      "record_va": "0x800AFB28",
+      "entry": "0x80136000",
+      "member": 387
+    },
+    {
+      "record_va": "0x800AFB38",
+      "entry": "0x80136000",
+      "member": 388
+    },
+    {
+      "record_va": "0x800AFB40",
+      "entry": "0x8013683C",
+      "member": 392
+    },
+    {
+      "record_va": "0x800AFB48",
+      "entry": "0x8013606C",
+      "member": 393
+    },
+    {
+      "record_va": "0x800AFB50",
+      "entry": "0x8013683C",
+      "member": 392
+    },
+    {
+      "record_va": "0x800AFB60",
+      "entry": "0x80136208",
+      "member": 391
+    },
+    {
+      "record_va": "0x800AFB70",
+      "entry": "0x80136AB8",
+      "member": 390
+    },
+    {
+      "record_va": "0x800AFB78",
+      "entry": "0x80136208",
+      "member": 394
+    },
+    {
+      "record_va": "0x800AFB80",
+      "entry": "0x80136208",
+      "member": 395
+    },
+    {
+      "record_va": "0x800AFB90",
+      "entry": "0x8013683C",
+      "member": 392
+    },
+    {
+      "record_va": "0x800AFBA0",
+      "entry": "0x80136208",
+      "member": 391
+    },
+    {
+      "record_va": "0x800AFBA8",
+      "entry": "0x80136AB8",
+      "member": 390
+    },
+    {
+      "record_va": "0x800AFBB0",
+      "entry": "0x80136AB8",
+      "member": 390
+    },
+    {
+      "record_va": "0x800AFBB8",
+      "entry": "0x8013683C",
+      "member": 392
+    },
+    {
+      "record_va": "0x800AFBC8",
+      "entry": "0x80136208",
+      "member": 391
+    },
+    {
+      "record_va": "0x800AFBD0",
+      "entry": "0x80137B40",
+      "member": 384
+    },
+    {
+      "record_va": "0x800AFBD8",
+      "entry": "0x801385B0",
+      "member": 428
+    },
+    {
+      "record_va": "0x800AFBE0",
+      "entry": "0x80136AB8",
+      "member": 429
+    },
+    {
+      "record_va": "0x800AFBE8",
+      "entry": "0x80136000",
+      "member": 430
+    },
+    {
+      "record_va": "0x800AFBF0",
+      "entry": "0x80136000",
+      "member": 430
+    },
+    {
+      "record_va": "0x800AFBF8",
+      "entry": "0x80136000",
+      "member": 431
+    },
+    {
+      "record_va": "0x800AFC00",
+      "entry": "0x8013668C",
+      "member": 431
+    },
+    {
+      "record_va": "0x800AFC08",
+      "entry": "0x80137690",
+      "member": 427
+    },
+    {
+      "record_va": "0x800AFC18",
+      "entry": "0x80136AB8",
+      "member": 390
+    }
+  ],
+  "area_by_destination": {
+    "0x8013D000": 101,
+    "0x80154000": 57,
+    "0x80146000": 23,
+    "0x80136000": 5
+  }
+}

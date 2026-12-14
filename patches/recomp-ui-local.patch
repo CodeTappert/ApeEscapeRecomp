@@ -1,0 +1,125 @@
+diff --git a/src/common/backends/imgui/launcher_imgui.cpp b/src/common/backends/imgui/launcher_imgui.cpp
+index 5765f32..b79a488 100644
+--- a/src/common/backends/imgui/launcher_imgui.cpp
++++ b/src/common/backends/imgui/launcher_imgui.cpp
+@@ -17794,6 +17794,12 @@ uint32_t selected_capture_pad_instance(const LauncherModel* m) {
+     for (int i = 0; i < g_pad_count; ++i) {
+         if (std::strcmp(g_pads[i].guid, guid) == 0) return g_pads[i].id + 1;
+     }
++    /* One live pad is unambiguous: bind capture must accept it even when the
++     * stored selection is a generic "Gamepad"/auto entry that never resolved
++     * to an instance (a bridged or hot-plugged device is the usual case).
++     * GUID-store consoles otherwise refuse every press, which reads as the
++     * controller being dead inside the launcher. */
++    if (g_pad_count == 1) return g_pads[0].id + 1;
+     return 0;
+ }
+ 
+@@ -18589,6 +18595,73 @@ extern "C" LngAction launcher_backend_run(LauncherPlatform* p,
+             // or saved [gamepads] registry), never the generic "Gamepad" placeholder.
+             launcher_binds_sync_psx_pad_sources(m, g_pads, g_pad_count);
+ 
++            /* Bind capture normally arrives as SDL_EVENT_GAMEPAD_BUTTON_DOWN.
++             * A bridged/virtual pad can deliver axis events while never
++             * surfacing a button edge as an event, which leaves Configure
++             * silently dead even though the pad works in game (the game polls
++             * state). Poll the selected pad's button mask here and feed the
++             * same handler a synthetic press, so capture works either way. */
++            if (m->capturing && m->capture_pad) {
++                const uint32_t sel = selected_capture_pad_instance(m);
++                static uint32_t poll_sel = 0;
++                static uint32_t poll_prev = 0;
++                const uint32_t mask = sel ? launcher_input_gamepad_button_mask(sel - 1) : 0;
++                /* Test hook: PSX_CAPTURE_FAKE_BTN=<n> forces one button bit so
++                 * the capture path can be exercised without hardware. */
++                uint32_t mask_eff = mask;
++                if (const char* fake = SDL_getenv("PSX_CAPTURE_FAKE_BTN")) {
++                    const int fb = atoi(fake);
++                    if (fb >= 0 && fb < 32) mask_eff |= (uint32_t)1u << fb;
++                }
++                if (sel != poll_sel) { poll_sel = sel; poll_prev = mask; }
++                const uint32_t fresh = mask_eff & ~poll_prev;
++                poll_prev = mask;
++                if (fresh) {
++                    int btn = 0;
++                    while (btn < 32 && !(fresh & (1u << btn))) ++btn;
++                    /* Commit directly. try_capture's event filters exist to stop
++                     * a stray press binding the wrong device/row; here the press
++                     * comes from the pad the player selected and the row the
++                     * player clicked, so those filters only get in the way. */
++                    if (m->capture_btn >= 0) {
++                        launcher_binds_set_pad_button_slot(
++                            m, m->cfg_player + 1, m->capture_btn, m->capture_slot,
++                            LNG_PADBIND_BUTTON, btn, 0);
++                        if (m->map_all_active)
++                            launcher_model_map_all_advance(m);
++                        else
++                            launcher_model_cancel_capture(m);
++                    }
++                }
++
++                /* Sticks and triggers are axis motion, so the button mask never
++                 * sees them: poll the selected pad's six axes and commit a
++                 * decisive deflection once it returns to rest. Covers L2/R2
++                 * (axes 4/5) as well as both sticks. */
++                if (m->capturing && m->capture_pad && sel) {
++                    static uint32_t axis_held = 0;
++                    uint32_t now = 0;
++                    for (int a = 0; a < 6; ++a) {
++                        const int v = launcher_input_gamepad_axis_value(sel - 1, a);
++                        if (v >= 20000 || v <= -20000) now |= (uint32_t)1u << a;
++                    }
++                    const uint32_t fresh_axis = now & ~axis_held;
++                    axis_held = now;
++                    if (fresh_axis && m->capture_btn >= 0) {
++                        int a = 0;
++                        while (a < 6 && !(fresh_axis & ((uint32_t)1u << a))) ++a;
++                        const int v = launcher_input_gamepad_axis_value(sel - 1, a);
++                        launcher_binds_set_pad_button_slot(
++                            m, m->cfg_player + 1, m->capture_btn, m->capture_slot,
++                            LNG_PADBIND_AXIS, a, v > 0 ? 1 : -1);
++                        if (m->map_all_active)
++                            launcher_model_map_all_advance(m);
++                        else
++                            launcher_model_cancel_capture(m);
++                    }
++                }
++            }
++
+             // SNES: same purpose, from this console's own profile store. Run every
+             // frame so a pad plugged in after start-up picks up its label too.
+             launcher_binds_hydrate_snes_pad_names(m, g_pads, g_pad_count);
+diff --git a/src/common/launcher_input.c b/src/common/launcher_input.c
+index c772efe..00616cc 100644
+--- a/src/common/launcher_input.c
++++ b/src/common/launcher_input.c
+@@ -94,6 +94,17 @@ void launcher_input_shutdown(void) {
+     for (int i = 0; i < LNG_MAX_PADS; ++i) close_open(&s_open[i]);
+ }
+ 
++int launcher_input_gamepad_axis_value(uint32_t id, int axis) {
++    OpenPad* pad = find_open(id);
++    if (!pad || !pad->handle) return 0;
++#if defined(LNG_SDL3)
++    if (axis < 0 || axis >= (int)SDL_GAMEPAD_AXIS_COUNT) return 0;
++    return (int)SDL_GetGamepadAxis(pad->handle, (SDL_GamepadAxis)axis);
++#else
++    if (axis < 0 || axis >= (int)SDL_CONTROLLER_AXIS_MAX) return 0;
++    return (int)SDL_GameControllerGetAxis(pad->handle, (SDL_GameControllerAxis)axis);
++#endif
++}
+ int launcher_input_gamepad_at_rest(uint32_t id) {
+     OpenPad* pad = find_open(id);
+     if (!pad || !pad->handle) return 1;  // no handle → don't block capture
+diff --git a/src/common/launcher_input.h b/src/common/launcher_input.h
+index e82d3d0..a472685 100644
+--- a/src/common/launcher_input.h
++++ b/src/common/launcher_input.h
+@@ -72,6 +72,7 @@ int launcher_input_gamepad_at_rest(uint32_t id);
+ // Bit mask of currently held standard game-controller buttons on the open pad.
+ // Bit N corresponds to SDL button N. Unknown/missing id returns 0.
+ uint32_t launcher_input_gamepad_button_mask(uint32_t id);
++int launcher_input_gamepad_axis_value(uint32_t id, int axis);
+ 
+ // Close controller handles retained for live input/sensor polling. Call before
+ // the launcher tears down SDL.

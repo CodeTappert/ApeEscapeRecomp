@@ -1,0 +1,288 @@
+[game]
+name = "Ape Escape (USA)"
+id = "SCUS-94423"
+players = 1
+exe = "disc/SCUS_944.23"
+disc = "disc/Ape Escape (USA).cue"
+load_address = "0x80010000"
+entry_pc = "0x800A3660"
+text_size = "0x000A5000"
+stack_base = "0x801FFFF0"
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Ape Escape (USA).bin"
+cue_name = "Ape Escape (USA).cue"
+boot_exe = "SCUS_944.23"
+known_sizes = [432238800]
+known_md5 = ["de4e7ab78c08bd03712e83c14d4cf642"]
+known_sha1 = ["466cce4bcd6992f57227abd270323bcdad2fb7fc"]
+known_crc32 = ["c6f455bc"]
+[recompiler]
+# SCUS-94423 geometry-control-v1: this balanced frame carries only integer
+# SP/return-PC roles across the declared terrain caller/subdivision closure.
+# Callers return at 8004448C/80044730/80044E60; 8001DB74 only recurses.
+# All packet/GTE/camera/lifetime/derived-parent precision remains demanded.
+# The linked title guard refuses unknown callers/bus callbacks/observers.
+geometry_control_frames = { "0x80044EF4" = "ape_geometry_control_frame_allowed" }
+# Same guarded retail closure, with canonical bus callbacks. The exact handled
+# capture adapters preserve CPU registers and consume GTE/packet/source geometry,
+# never fractional SP/RA or scratch-address/index metadata. Unknown observers,
+# custom buses, watched/replay policies and opaque entries retain the full body.
+geometry_scratch_frames = ["0x80044EF4"]
+seeds = "seeds/ghidra_funcs.txt"
+# Pin the BIOS profile. Without this the recompiler probes one directory level
+# for any */bios/SCPH1001.toml and takes the FIRST sorted hit — which picks the
+# untracked leftover "_oldclone-psxrecomp/" ('_' sorts before 'p') and fails
+# regen on its stale, now-rejected profile schema.
+# bios_thunks = "seeds/apeescape_bios_thunks.txt"  # optional; add once BIOS thunks are inventoried
+out_dir = "build/generated/game"
+strict = true
+mod_instruction_sites = [
+    "0x80071B80",
+    "0x8002FF50",
+    "0x800300A4",
+    "0x80015AC4",
+    "0x80015B34",
+    "0x80015BA8",
+    "0x80015C3C",
+    "0x80015D14",
+    "0x80028CD0",
+    "0x80016A74",
+    "0x80016B44",
+    "0x80016B8C",
+    "0x800161C4",
+    "0x80016260",
+    "0x8001628C",
+    "0x800160F0",
+    "0x8001618C",
+    "0x800161B8",
+    "0x8001629C",
+    "0x80016394",
+    "0x80016514",
+    "0x80016690",
+    "0x8001680C",
+    "0x800168C0",
+    "0x80043E68",
+    "0x80043F18",
+    "0x80043FC8",
+    "0x800440C4",
+    "0x8004412C",
+    "0x80044820",
+    "0x800448DC",
+    "0x80044998",
+    "0x8001DF70",
+    "0x8001E0D0",
+    "0x8001DB74",
+    "0x8001EC04",
+    "0x8001ED20",
+    "0x8001E828",
+    # playtest round 2 (PSX_X_INTERP_BILLBOARD, ape_presentation_sample.inc): water ripple ring emitter 0x8006FA10
+    # (both RTPS result stores + the packet end) and the screen-space sprite emitter 0x80069920 (packet end).
+    "0x8006FBD8",
+    "0x8006FBFC",
+    "0x8006FDAC",
+    "0x80069B6C",
+    # gadgets s4 (PSX_X_INTERP_GADGET_FX, ape_presentation_sample.inc): Super Hoop sparkle packet end, Slingback
+    # Shooter reticle packet end.
+    "0x8006DFC4",
+    "0x8004B454",
+    # gadgets s4 r2 (PSX_X_INTERP_SWING_TRAIL): Stun Club swing trail quad complete (0x8001F954 draw loop).
+    "0x8001FB10",
+    # gadgets s4 r2 (PSX_X_INTERP_PUNCH_RIBBON): Magic Punch ribbon quad complete (0x8006F8AC draw loop).
+    "0x8006F960",
+]
+[runtime]
+window_title = "Ape Escape (USA) Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+debug_port = 4370
+[video]
+renderer = "opengl"
+# The Vulkan backend is compiled in when the Vulkan SDK is present at build
+# time; it is what lets presentation run above the game's 50 Hz rate.
+offer_vulkan = true
+aspect_ratio = "4:3"
+internal_resolution = "2x"
+antialiasing = false
+fmv_filter = "nearest"
+# PGXP baseline from the USA port: sub-pixel vertex precision and
+# perspective-correct texturing. Both are visual-only; the GTE's guest-visible
+# coordinates stay integer and game logic is unaffected. Needs a 2x+ internal
+# scale to be visible.
+geometry_correction = true
+perspective_texturing = true
+pgxp_cpu_mode = true
+pgxp_tolerance = 1.0
+[controller]
+default_mode = "analog"
+# Ape Escape applies its own radial 21/127 deadzone internally. A host
+# deadzone of 10% plus anti-deadzone at the game's own threshold keeps stick
+# speed linear from the edge of the host deadzone and stops the right-stick
+# gadget direction from notching at the cardinal points.
+deadzone = 3277
+anti_deadzone = 5376
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[widescreen]
+# This title owns widescreen activation through its mod package. Hide the legacy
+# aspect control and clamp stale settings before the selected mod activates.
+offer = false
+# Offer both 16:9 and 21:9 in the launcher (Ape Escape is full-3D, ultrawide-friendly).
+offer_ultrawide = true
+# Allow the Widescreen mod's Adaptive choice to follow the live window aspect,
+# capped at 21:9.
+adaptive_view = true
+# Ape Escape is fully 3D with no per-prim sprite-tag helper: gameplay frames
+# are detected by GTE activity (RTPS/RTPT projections per frame). Genuine
+# full-2D screens still pillarbox 4:3.
+gte_game_mode = true
+
+# Ape's established widescreen path (GTE projection squash + final stretch)
+# is stable across gameplay and attract demos. The newer native-wide compositor
+# produces severe geometry wedges here, so do not opt Ape into that path.
+native_wide = false
+
+# Pre-scan each current GPU ordering table and proportion-correct eligible
+# textured UI in its highest populated layer before the final wide stretch.
+# Complete glyph/icon runs share one anchor, so centred text and right-corner
+# counters cannot split at thirds boundaries. Depth-sorted world packets,
+# trailing empty OT buckets, and large backdrop planes are excluded.
+auto_ui_squash = true
+
+[widescreen.dome]
+# The title sky is a finite 16x16 curved mesh. This is the exact JAL that
+# projects its grid vertices in the title overlay (return address 0x80136614).
+# Preserve only this producer's authored 4:3 projection before the final wide
+# stretch, without touching Spike or any other attract-demo geometry.
+call_sites = ["0x8013660C"]
+
+[widescreen.cull]
+# Ape's GTE render funnel uses 385x241 extent signatures. Widen only functions
+# containing both the horizontal and vertical signature; isolated compares are
+# left untouched.
+auto_screen_x = true
+screen_w_imms = ["0x181"]
+screen_h_imms = ["0xF1"]
+slti_sites = ["0x8004AB64"]
+
+# Object-level screen bounds used after the shared vertex funnel. These exact
+# guarded pairs were identified in the boot EXE; the hooks are identity at 4:3.
+bias_sites  = ["0x80059d28", "0x800699f4", "0x8006ae04", "0x8006d87c",
+               "0x8006de40", "0x8006f14c", "0x8006f538", "0x80084430"]
+range_sites = ["0x80059d30", "0x800699fc", "0x8006ae0c", "0x8006d884",
+               "0x8006de44", "0x8006f150", "0x8006f540", "0x80084434"]
+
+# The terrain-grid renderer separately rejects whole 0x400-unit cells against
+# its original horizontal cone and absolute-X cap before any terrain polygon
+# reaches the screen-space funnel below. Widescreen should submit every
+# horizontal cell candidate; retain its depth/behind-camera rejection.
+[[widescreen.cull.keep]]
+address = "0x80043D70"
+expected = "0x0062102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80043D94"
+expected = "0x28821001"
+result = 1
+
+# The shared world-model funnel rejects a model when its GTE-transformed
+# origin lies outside the original horizontal frustum (abs(X) > Z / 2).
+# Native-wide projection reveals a larger horizontal frustum, so preserve both
+# horizontal comparisons in each typed model path while 4:3 continues to
+# execute every original result.
+[[widescreen.cull.keep]]
+address = "0x80017228"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80017238"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80017414"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80017424"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80017580"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80017590"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80017798"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x800177A8"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x800179B4"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x800179C4"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80017BF0"
+expected = "0x0082102A"
+result = 0
+
+[[widescreen.cull.keep]]
+address = "0x80017C00"
+expected = "0x0082102A"
+result = 0
+
+# Controller defaults. Ape Escape is a dual-analog title — the whole monkey-net /
+# movement scheme is built around the DualShock's two analog sticks, so the game
+# expects an analog-capable pad (id 0x73) to be present. Present a DualShock by
+# default (default_mode = "analog"): the left stick drives movement and the
+# physical D-pad is folded onto the left stick at full deflection, so classic
+# D-pad control still works in analog mode. We do NOT lock the mode — Ape works
+# with both D-pad and analog, so the launcher keeps the full Hybrid | Analog |
+# D-Pad selector available (allow_hybrid stays true); Analog is just the default
+# so both sticks report out of the box. Per-install settings.toml [controller]
+# p1_mode/p2_mode still override.
+[timing]
+# Crowded scenes miss their 30 FPS deadline with faithful instruction charging.
+# A scale of 2 is the smallest supported adjustment and keeps VBlank, timers,
+# CD, SPU and DMA on the original hardware clock.
+guest_cycle_scale = 2
+# Only during in-level play. Phase byte 0x800F447C: 0 title/attract, 7 stage
+# select + Professor briefing, 1 load, 24 level flyover, 25 warp-in, 3 play,
+# 4/5 at an area doorway. Menus and cutscenes paced by work-per-frame flip at
+# 60 Hz when overclocked, so everything but 3 stays faithful.
+guest_cycle_scale_gate = { addr = 0x800F447C, size = 1, value = 3 }
+[audit]
+# Dynamic discovery — functions are found by walking control flow from
+# entry_pc. No Ghidra function-starts file is required to bootstrap.
+
+# Code region: text segment is contiguous from load_address for text_size bytes.
+[[audit.regions]]
+name        = "Text"
+rom_start   = "0x800"          # offset within the PS-X EXE file (skip header)
+rom_end     = "0xA5800"        # rom_start + text_size
+vaddr_base  = "0x80010000"
+
+# Address normalization: KSEG masking only (game loads contiguously, no remaps).
+[audit.normalize]
+kseg_mask = "0x1FFFFFFF"
