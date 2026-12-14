@@ -122,6 +122,7 @@ if (-not $SkipAot) {
 Write-Host "== rebuild runtime =="
 $extra = @(
     "--cmake-extra=-DPSXRECOMP_ROOT=$($root -replace '\\','/')/psxrecomp"
+    "--cmake-extra=-DRECOMP_UI_ROOT=$($root -replace '\\','/')/recomp-ui"
     "--cmake-extra=-DPSX_BUILD_MODE=quick"
     "--cmake-extra=-DCMAKE_BUILD_TYPE=Release"
     "--cmake-extra=-DPython3_EXECUTABLE=$(($python -replace '\\','/'))"
